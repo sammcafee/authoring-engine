@@ -36,6 +36,24 @@ can run the whole loop end to end before pointing it at your own writing.
   its frozen original, infer what the edit reveals, and append it to
   `config/VOICE-LEDGER.md`.
 
+Two more pieces sit alongside the main loop:
+
+- **Interviewing by voice in a chat.** Claude Code has no voice mode, so
+  `docs/CHAT-INTERVIEW.md` is a kit for running `/interview` in a claude.ai
+  Project by voice, then importing what it captured into your repo when
+  you're ready to draft.
+- **Fiction skills** (in `.claude/skills/`), a separate pipeline from premise
+  to prose:
+  - **`hero-journey-slot-machine`** spins Hero's Journey reels (hero, guide,
+    shadow, boon, and so on) into a story premise, saved as `story-seed.md`.
+  - **`story-interview-to-script`** interviews you about your story, with or
+    without a seed, and produces a story bible and a beat-numbered script.
+  - **`script-to-prose`** turns that script and bible into narrative prose,
+    keeping every event and line of dialogue the script specifies.
+
+  They work on their own, without a voice profile. Run the voice gate over
+  the prose they produce, the same as any draft.
+
 What it deliberately doesn't do: ship a draft without your edit, generate
 from anything not grounded in your own voice profile, or claim to
 automatically fact-check anything. See `docs/AUTHORING-STRATEGY.md` for why.
@@ -134,7 +152,8 @@ not a one-shot oracle.
 ```
 tools/                  the deterministic gate + starter rules + hooks
 .claude/commands/        the five protocol commands (see above)
-docs/                    AUTHORING-STRATEGY.md, voice-ledger-format.md
+.claude/skills/          the three fiction skills (see above)
+docs/                    AUTHORING-STRATEGY.md, voice-ledger-format.md, CHAT-INTERVIEW.md
 config.example/          placeholder rules + fabricated sample posts
 voice/                   built by /bootstrap-voice (not checked in until you run it)
 drafts/, config/VOICE-LEDGER.md built by /draft and /learn as you use the pipeline
