@@ -9,6 +9,21 @@ It's a generic mechanism, not tied to any particular author, subject, or
 publishing format — the repo ships with fabricated example material so you
 can run the whole loop end to end before pointing it at your own writing.
 
+## Background
+
+I'm [Sam McAfee](https://startuppatterns.com). I built this to write my book *[The Mindful Product Company](https://mindfulproductcompany.com)*, with AI doing the labor and me doing the judgment: the machine extracts, sorts, drafts, checks, and keeps the books, and I supply the voice and make every call. Nothing shipped until I'd edited it. I'm using the same engine for my next book.
+
+Some of what I use stays private, because it holds my own writing and unpublished work: my voice core (the samples, rules, and edit log my drafts are grounded in) and my book repositories, including the print, Kindle, and audiobook toolchain I built for that book. You don't need any of it. The engine walks you through building your own voice profile from your own writing.
+
+What you can use it for:
+
+- **A non-fiction book from nothing.** `/interview` gets the book out of your head, by text or by voice in a chat, and `/draft` builds it chapter by chapter.
+- **A book from an existing manuscript or archive.** `/ingest` sorts what you've already written, and `/draft` rebuilds it in your voice, bottom-up.
+- **Shorter pieces** (posts, essays, newsletters), drafted one at a time against your voice profile.
+- **Fiction**, from a premise to a script to prose, with the skills in `.claude/skills/`.
+
+Whatever you write, the voice gate checks each draft for the tells of AI prose, and `/learn` turns your edits into rules, so each draft starts closer to how you write.
+
 ## What it does
 
 - **`/bootstrap-voice`** — analyze a corpus of your own writing (a folder, or
