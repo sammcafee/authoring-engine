@@ -16,6 +16,11 @@ principles behind it.
   turn — not scripts. That's deliberate: voice is judgment, and every part of
   this pipeline that requires judgment stays a guided conversation. Only the
   mechanical parts (`tools/voice-gate.py`, the hooks, CI) are code.
+- The fiction skills in `.claude/skills/` (`hero-journey-slot-machine`,
+  `story-interview-to-script`, `script-to-prose`) are a separate premise-to-
+  prose pipeline, also prose protocols, not scripts. `docs/CHAT-INTERVIEW.md`
+  covers running `/interview` by voice in a claude.ai Project and importing
+  its hand-backs.
 - `tools/voice-gate.py` is the one deterministic piece. It's data-driven off
   `tools/voice-rules.json` (starter universal rules) merged with your
   project's `config/voice-rules.local.json` (your own overlay). Never hand-
