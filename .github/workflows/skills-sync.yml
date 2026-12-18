@@ -1,0 +1,16 @@
+name: Skills in sync
+
+on:
+  pull_request:
+    paths:
+      - '.claude/skills/**'
+      - '.agents/skills/**'
+      - 'tools/link-agent-skills.sh'
+
+jobs:
+  skills-sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check .agents/skills links match .claude/skills
+        run: bash tools/link-agent-skills.sh --check

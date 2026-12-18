@@ -1,5 +1,7 @@
 ---
+name: ingest
 description: Pull new source material into the project's intake queue, deduped and categorized
+disable-model-invocation: true
 ---
 
 # /ingest — source intake

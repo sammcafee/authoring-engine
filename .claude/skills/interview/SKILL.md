@@ -1,5 +1,7 @@
 ---
+name: interview
 description: Interview the author to build a non-fiction book's brief, chapter map, and Stage 1 raw material, starting from nothing
+disable-model-invocation: true
 ---
 
 # /interview: from the author's head to Stage 1

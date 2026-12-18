@@ -1,5 +1,7 @@
 ---
+name: bootstrap-voice
 description: Analyze a body of your own writing and produce a starter voice profile
+disable-model-invocation: true
 ---
 
 # /bootstrap-voice — build a voice profile from raw material
@@ -8,7 +10,7 @@ This is the step that lets a new project start from nothing: point it at your
 own writing, and it produces the profile documents that `/draft` and the
 voice gate ground themselves in. Nothing in this engine parses prose
 automatically to do this — voice is judgment, so this command is a guided
-analysis protocol for a Claude Code session to work through with you, the
+analysis protocol for an agent session (Claude Code or Codex) to work through with you, the
 same way every other step in this pipeline is. Expect to run this once at
 project start, then revisit it occasionally (it's a starting point, not a
 one-shot oracle).

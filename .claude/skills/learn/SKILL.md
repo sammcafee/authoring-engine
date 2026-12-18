@@ -1,5 +1,7 @@
 ---
+name: learn
 description: Diff your edits against the generated scaffold and capture what they reveal
+disable-model-invocation: true
 ---
 
 # /learn — diff capture
@@ -8,8 +10,8 @@ Run this after you've edited a batch of drafts. For each one, it finds what
 changed between the generated scaffold and your edited version, infers the
 generalizable preference each edit reveals, and appends it to
 `config/VOICE-LEDGER.md` — so the next draft starts closer to your ear. Like every
-other step in this pipeline, this is a reading-and-judgment task for a Claude
-Code session, not a diff parser: no code here extracts structured data from a
+other step in this pipeline, this is a reading-and-judgment task for an agent
+session (Claude Code or Codex), not a diff parser: no code here extracts structured data from a
 `git diff`, the model reads the before/after and describes what it means.
 
 ## Finding the pairs
