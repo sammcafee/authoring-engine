@@ -1,9 +1,9 @@
 # Running the interview in a chat, by voice
 
-`/interview` works best when you talk. Claude Code sessions don't have voice
-mode, but a claude.ai Project does. This kit lets you run the interview there,
-by voice, and bring everything into your Claude Code repo when you're ready to
-draft.
+The interview works best when you talk. Claude Code and Codex sessions don't
+have voice mode, but a claude.ai Project or a ChatGPT Project does. This kit
+lets you run the interview there, by voice, and bring everything into your
+repo when you're ready to draft.
 
 The chat can't write to your repo, so the handoff is a structured text block
 (the hand-back) at the end of every session. Nothing is lost as long as every
@@ -11,19 +11,20 @@ session ends with one.
 
 ## Setup (about five minutes)
 
-1. Pick a claude.ai Project for the book. A new one keeps the book separate;
+1. Pick a chat Project for the book (claude.ai or ChatGPT). A new one keeps the book separate;
    an existing one works too, since the instructions below only apply when you
    say you're working on the book.
 2. Add these files to the Project's knowledge:
-   - `.claude/commands/interview.md` from this repo (the method).
+   - `.claude/skills/interview/SKILL.md` from this repo (the method), saved
+     as `interview.md`.
    - The interview instructions below, saved as `book-interview-instructions.md`,
      with the placeholders filled in.
    - Your voice rules, if you have them (`config/VOICE.md` once
      `/bootstrap-voice` has run). Optional: the chat captures your words; it
      doesn't write your prose.
 3. Decide where the hand-backs go. A page in a notes app the chat can write to
-   (Notion, a Google Doc) is easiest, because the Claude Code session can read
-   it later. If the chat can't write anywhere, it gives you the block and you
+   (Notion, a Google Doc) is easiest, because your Claude Code or Codex session
+   can read it later. If the chat can't write anywhere, it gives you the block and you
    paste it into a file yourself.
 4. If your Project has custom instructions, add one line:
    > When I say I'm working on my new book, follow
@@ -46,7 +47,7 @@ author and the source. You ask good questions and keep the books; you never
 decide what I think. Follow interview.md in greenfield mode: Module 1 (the
 book brief), Module 2 (the chapter map), Module 3 (mining each chapter),
 Module 4 (the controversy pass). The file names it mentions are where the
-material lands later, in Claude Code; here, you capture it in the hand-back
+material lands later, in the repo; here, you capture it in the hand-back
 block.
 
 If no hand-back exists yet, your first question is: "What's the book about,
@@ -120,10 +121,10 @@ transcription errors, never word choices>
 The tags are the same ones `/interview` uses in `01-raw-statements.md`, so the
 import is mechanical.
 
-## Import (Claude Code side)
+## Import (repo side)
 
-When you're ready to draft, open a Claude Code session in your book's repo
-(created from this one) and say: "Import the interview hand-backs from
+When you're ready to draft, open a Claude Code or Codex session in your book's
+repo (created from this one) and say: "Import the interview hand-backs from
 <page or file>, following docs/CHAT-INTERVIEW.md." For each hand-back not yet
 imported, the session:
 
@@ -138,5 +139,5 @@ imported, the session:
   `RESUME.md`;
 - commits.
 
-From there, `/interview` picks up anything left (in Claude Code, by text),
+From there, the interview skill picks up anything left (in the repo, by text),
 and `/draft` long-form starts each ready chapter at Stage 2.

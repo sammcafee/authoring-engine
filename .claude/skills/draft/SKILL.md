@@ -1,5 +1,7 @@
 ---
+name: draft
 description: Generate a grounded draft, gate it, review it, and hand it off for your edit
+disable-model-invocation: true
 ---
 
 # /draft — generate, gate, review

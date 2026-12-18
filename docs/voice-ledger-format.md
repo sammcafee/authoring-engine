@@ -26,7 +26,7 @@ is organized (structure), or register/attitude (tone).
 
 ## How entries get added
 
-Manually, via `/learn` — a Claude Code session reads the diff between a
+Manually, via `/learn` — an agent session (Claude Code or Codex) reads the diff between a
 generated draft and your edited version, infers what the edit reveals, and
 writes the entry. There's no script that parses `git diff` output
 programmatically; this is judgment work, same as everything else upstream of

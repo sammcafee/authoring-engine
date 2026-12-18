@@ -1,0 +1,4 @@
+# Codex: run this workflow only when the author asks for it ($name or /skills),
+# matching Claude Code's disable-model-invocation in SKILL.md.
+policy:
+  allow_implicit_invocation: false

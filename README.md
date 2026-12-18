@@ -1,6 +1,7 @@
 # authoring-engine
 
-A self-contained, voice-gated writing pipeline for [Claude Code](https://claude.com/claude-code).
+A self-contained, voice-gated writing pipeline for [Claude Code](https://claude.com/claude-code)
+or [Codex](https://openai.com/codex/).
 Point it at a body of your own writing, and it builds a profile of your
 voice, then runs a generate → gate → review → edit → learn loop for new
 pieces, so each one starts a little closer to how you actually write.
@@ -20,7 +21,7 @@ What you can use it for:
 - **A non-fiction book from nothing.** `/interview` gets the book out of your head, by text or by voice in a chat, and `/draft` builds it chapter by chapter.
 - **A book from an existing manuscript or archive.** `/ingest` sorts what you've already written, and `/draft` rebuilds it in your voice, bottom-up.
 - **Shorter pieces** (posts, essays, newsletters), drafted one at a time against your voice profile.
-- **Fiction**, from a premise to a script to prose, with the skills in `.claude/skills/`.
+- **Fiction**, from a premise to a script to prose, with the fiction skills.
 
 Whatever you write, the voice gate checks each draft for the tells of AI prose, and `/learn` turns your edits into rules, so each draft starts closer to how you write.
 
@@ -53,11 +54,11 @@ Whatever you write, the voice gate checks each draft for the tells of AI prose, 
 
 Two more pieces sit alongside the main loop:
 
-- **Interviewing by voice in a chat.** Claude Code has no voice mode, so
-  `docs/CHAT-INTERVIEW.md` is a kit for running `/interview` in a claude.ai
-  Project by voice, then importing what it captured into your repo when
+- **Interviewing by voice in a chat.** Claude Code and Codex have no voice
+  mode, so `docs/CHAT-INTERVIEW.md` is a kit for running the interview in a
+  claude.ai or ChatGPT Project by voice, then importing what it captured into your repo when
   you're ready to draft.
-- **Fiction skills** (in `.claude/skills/`), a separate pipeline from premise
+- **Fiction skills**, a separate pipeline from premise
   to prose:
   - **`hero-journey-slot-machine`** spins Hero's Journey reels (hero, guide,
     shadow, boon, and so on) into a story premise, saved as `story-seed.md`.
@@ -75,7 +76,10 @@ automatically fact-check anything. See `docs/AUTHORING-STRATEGY.md` for why.
 
 ## Requirements
 
-- [Claude Code](https://claude.com/claude-code)
+- An agent to run it: [Claude Code](https://claude.com/claude-code) (included
+  with paid Claude plans) or [Codex](https://openai.com/codex/) (included with
+  paid ChatGPT plans). Both have desktop apps, so you don't need a terminal
+  once the repo is set up.
 - git
 - Python 3 (stdlib only — `tools/voice-gate.py` has zero third-party
   dependencies)
@@ -106,7 +110,8 @@ material:
 cp -r config.example config
 ```
 
-Then, in Claude Code:
+Then, in Claude Code or Codex (see "Claude Code or Codex" below for how to
+start each step):
 
 1. `/bootstrap-voice` — point it at `config/sample-source/`. It'll produce a
    voice profile under `voice/` from the example posts.
@@ -137,7 +142,7 @@ bundled example. It assumes you've done the one-time Setup steps above.
    can't guess your subject matter.
 2. **Run `/bootstrap-voice`.** Point it at your own material (either the
    folder you fed `/ingest`, or `sources/processed/` if you used it). This
-   is a guided analysis, done in conversation with Claude Code, that separates
+   is a guided analysis, done in conversation with your agent, that separates
    your writing into "authentic" and "uncertain/AI-assisted" buckets, then
    produces `voice/profile/`, `voice/purest/` (exemplars), `voice/eval-only/`
    (anti-examples, never generation sources), and a starter `config/VOICE.md`.
@@ -162,12 +167,42 @@ Steps 3-5 repeat indefinitely as your ongoing writing loop. Revisit step 2
 occasionally as your voice profile needs sharpening — it's a starting point,
 not a one-shot oracle.
 
+## Claude Code or Codex
+
+The engine runs the same way in either. The skills, the voice gate, and the
+hooks are shared; only how you start a step differs.
+
+| | Claude Code | Codex |
+|---|---|---|
+| Orientation file it reads | `CLAUDE.md` (imports `AGENTS.md`) | `AGENTS.md` |
+| Where it finds the skills | `.claude/skills/` | `.agents/skills/` (symlinks) |
+| Start a step | `/draft` | `$draft`, or pick it from `/skills` |
+
+This README writes steps as `/draft`, `/learn`, and so on. In Codex, read
+those as `$draft`, `$learn`.
+
+The five pipeline skills only run when you ask for them, in both tools, so an
+agent won't start a drafting run on its own. You can also just say what you
+want ("let's draft the next chapter") and the agent will pick the right
+skill.
+
+**Editing or adding skills.** Edit the copy in `.claude/skills/`. After adding,
+renaming, or removing one, run `tools/link-agent-skills.sh` to refresh the
+links in `.agents/skills/`. CI checks they match. On Windows, git checks
+symlinks out as plain files unless symlinks are enabled; if you can't enable
+them, run `tools/link-agent-skills.sh --copy` instead.
+
+**If you don't use git yourself.** Ask your agent to commit for you at
+natural stopping points. It runs the voice gate first, the same as the
+pre-commit hook would.
+
 ## Project layout
 
 ```
 tools/                  the deterministic gate + starter rules + hooks
-.claude/commands/        the five protocol commands (see above)
-.claude/skills/          the three fiction skills (see above)
+.claude/skills/          the five protocol skills and three fiction skills (the copy you edit)
+.agents/skills/          symlinks to .claude/skills/, so Codex finds the same skills
+AGENTS.md, CLAUDE.md     shared agent orientation; CLAUDE.md just imports AGENTS.md
 docs/                    AUTHORING-STRATEGY.md, voice-ledger-format.md, CHAT-INTERVIEW.md
 config.example/          placeholder rules + fabricated sample posts
 voice/                   built by /bootstrap-voice (not checked in until you run it)
@@ -179,7 +214,7 @@ book/, chapters/         built by /interview (brief, chapter map, Stage 1 files)
 
 Voice is judgment, so everything upstream of the deterministic gate — the
 analysis in `/bootstrap-voice`, the drafting in `/draft`, the diff-reading in
-`/learn` — is a guided protocol for a Claude Code session to work through
+`/learn` — is a guided protocol for an agent session to work through
 with you, not a script trying to automate judgment away. Only the mechanical,
 genuinely rule-based parts (the gate itself, hooks, CI) are code. See
 `docs/AUTHORING-STRATEGY.md` for the full reasoning, including what this
