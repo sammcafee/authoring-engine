@@ -1,0 +1,32 @@
+# Engine updates: once a week, checks the authoring-engine template for
+# changes to the engine (skills, tools, docs) and opens a pull request called
+# "Engine update" in your copy. It never touches your own writing; see
+# .github/.templatesyncignore for what it leaves alone. Merge it like any other
+# pull request.
+#
+# Needs one setting in your copy: Settings > Actions > General > Workflow
+# permissions > tick "Allow GitHub Actions to create and approve pull requests".
+
+name: Engine updates
+
+on:
+  schedule:
+    - cron: "17 15 * * 1"   # Mondays, 15:17 UTC
+  workflow_dispatch:
+
+jobs:
+  engine-update:
+    # Only in copies made from the template, never in the template itself.
+    if: github.repository != 'sammcafee/authoring-engine'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: AndreasAugustin/actions-template-sync@v2
+        with:
+          source_repo_path: sammcafee/authoring-engine
+          upstream_branch: main
+          pr_title: Engine update
+          pr_labels: engine-update

@@ -1,0 +1,12 @@
+# Paths the weekly engine update never touches: the author's own material.
+config/**
+voice/**
+book/**
+chapters/**
+drafts/**
+feedback/**
+sources/**
+RESUME.md
+.gitignore
+# Workflow files can't be updated by the built-in token, so leave them alone.
+.github/workflows/**
