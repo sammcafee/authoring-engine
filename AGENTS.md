@@ -55,6 +55,27 @@ principles behind it.
   (your real rules, your real guardrails, anything naming a real client or
   colleague) out of any copy of the repo you make public or share.
 
+## First-time setup
+
+When the author asks you to set up their workspace (for example, "set up my
+workspace"), do all of this, then tell them in a sentence or two what you did:
+
+1. If `config/` doesn't exist, copy `config.example/` to `config/`, then delete
+   `config/sample-source/` (fabricated example posts; the author's own writing
+   replaces them).
+2. Check that `.agents/skills/draft/SKILL.md` can be read. On Windows, git
+   usually checks out the links in `.agents/skills/` as small plain files, so
+   Codex can't find the skills. If that's the case, for each entry in
+   `.agents/skills/`: delete the plain file, copy the matching folder from
+   `.claude/skills/` in its place, and run
+   `git update-index --skip-worktree .agents/skills/<name>`. Then add the line
+   `.agents/skills/*/` to `.git/info/exclude`. This keeps the copies out of
+   commits. Repeat the copy whenever a skill in `.claude/skills/` changes.
+3. Find a working Python command (`python3`, `python`, or `py`) and use it for
+   `tools/voice-gate.py` from then on. If none works, tell the author Python
+   needs installing (on Windows, from the Microsoft Store) and stop there.
+4. Commit `config/` with a short message.
+
 ## Resuming (fresh session)
 
 Read this file, then `README.md` and `docs/AUTHORING-STRATEGY.md`, then
