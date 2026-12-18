@@ -167,6 +167,10 @@ Steps 3-5 repeat indefinitely as your ongoing writing loop. Revisit step 2
 occasionally as your voice profile needs sharpening — it's a starting point,
 not a one-shot oracle.
 
+## Setting up without a terminal
+
+`docs/SETUP-GUIDE.md` is a plain-language guide for non-technical authors: everything in the browser with ChatGPT (Codex) or Claude (Claude Code), nothing to install.
+
 ## Engine updates
 
 Copies made from this template get a weekly "Engine update" pull request when the engine changes. It leaves your own material alone (see `.github/.templatesyncignore`). It needs one setting in your copy: **Settings > Actions > General**, then tick **Allow GitHub Actions to create and approve pull requests**.
